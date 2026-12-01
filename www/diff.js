@@ -78,7 +78,7 @@ const _tk=tick;tick=function(){const g0=gold,s0=silv,o0=oil;_tk();if(me<0||over)
 const _in=intro;intro=function(i){COAL.b=-1;COAL.t=0;COAL.s=0;for(let j=0;j<NEU;j++)GRV[j]={};_in(i);
  for(let j=0;j<NEU;j++)T[j]=Math.round(T[j]*(j===i?[1.2,1,1,1][DIFF]:IM[DIFF]));
  msg+=" | 🎚 "+DN[DIFF];mt=Date.now()+9000;hud();};
-const _hu=hud;hud=function(){_hu();if(me>=0&&Date.now()>=mt)info.textContent+=' | 🎚'+DI[DIFF];};
+const _huD=hud;hud=function(){_huD();if(me>=0&&Date.now()>=mt)info.textContent+=' | 🎚'+DI[DIFF];};
 function setD(v,c){DIFF=v;try{localStorage.setItem('diffLv',v);}catch(e){}updBtn();note('🎚 Qiyinlik: '+DN[v]+' '+DI[v]);if(c!=null)panelOwn(c);hud();}
 const _po=panelOwn;panelOwn=function(c){_po(c);const ex=pn.lastChild;pbtn('🎚 Qiyinlik: '+DN[DIFF]+' '+DI[DIFF],()=>setD((DIFF+1)%4,c));pn.insertBefore(pn.lastChild,ex);};
 const _sv=save;save=function(){_sv();try{const k='d1775y'+E.y,sv=JSON.parse(localStorage.getItem(k));if(!sv)return;sv.diff=DIFF;sv.gr=GRV;sv.coal=COAL;localStorage.setItem(k,JSON.stringify(sv));}catch(e){}};

@@ -45,5 +45,5 @@ if(typeof showAlliances==='function'){const _sa=showAlliances;showAlliances=func
  if(L.length){const d=document.createElement('div');d.style.cssText='margin:3px;text-align:left;font-size:13px';d.textContent='⏳ Muddatli: '+L.join(' · ');pn.insertBefore(d,pn.lastChild);}};}
 const _svA=save;save=function(){_svA();try{const k='d1775y'+E.y,sv=JSON.parse(localStorage.getItem(k));if(!sv)return;sv.alx=ALX;localStorage.setItem(k,JSON.stringify(sv));}catch(e){}};
 const _ldA=load;load=function(sv){_ldA(sv);ALX.fill(0);if(sv.alx)sv.alx.forEach((v,i)=>ALX[i]=v);};
-const _inA=intro;intro=function(i){ALX.fill(0);_inA(i);};
+const _inAl=intro;intro=function(i){ALX.fill(0);_inAl(i);};
 })();

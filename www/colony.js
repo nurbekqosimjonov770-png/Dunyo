@@ -3,7 +3,7 @@ if(typeof capture!=='function'||typeof panelOwn!=='function'||typeof tierOf!=='f
 const HAVEM=typeof arrive==='function'&&typeof findRoute==='function'&&typeof ARMIES!=='undefined';
 const CSET=new Set(),COW=new Map(),CUN=new Array(NEU+1).fill(0);let CPOL=1,CADM=0,DECOL=false,CMK=[];
 const cq=(v,a,b)=>v<a?a:v>b?b:v;
-const say=t=>{msg=t;mt=Date.now()+7000;hud();};
+const sayC=t=>{msg=t;mt=Date.now()+7000;hud();};
 const POLN=["🟢 yumshoq","🟡 o'rtacha","🔴 shafqatsiz"];
 function mark(c){CSET.add(c);COW.set(c,co[c]);}
 function clusterOf(c){const o=co[c],out=[],seen=new Set([c]),q=[c];for(let h=0;h<q.length;h++){const k=q[h];out.push(k);const x=k%W,y=(k/W)|0;
@@ -32,7 +32,7 @@ function colRevolt(o){const cls=clustersOf(o);if(!cls.length)return;cls.sort((a,
   ["🕊 Imtiyoz berish (−100💰, norozilik −25)",()=>{if(gold>=100){gold-=100;CUN[me]=cq(CUN[me]-25,0,100);}else apply();}],
   ["🏳 Mustaqillik berish (obro' +8)",()=>{apply();if(typeof REP!=='undefined')REP=cq(REP+8,0,100);}],
   ["Befarq qolish",()=>{apply();}]]);}
- else{apply();say("🏴 "+nm+" mustamlakasida qo'zg'olon: "+cl.length+" katak mustaqil bo'ldi");}}
+ else{apply();sayC("🏴 "+nm+" mustamlakasida qo'zg'olon: "+cl.length+" katak mustaqil bo'ldi");}}
 function aiColonize(i){const fb=FB[i];if(fb<0)return;const bx=fb%W,by=(fb/W)|0,R=10+3*tierOf(i);let best=-1,bd=1e9;
  for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const nx=bx+dx,ny=by+dy;if(nx<0||ny<0||nx>=W||ny>=H)continue;const c=ny*W+nx;if(co[c]!==NEU)continue;const d=dx*dx+dy*dy;if(d<bd){bd=d;best=c;}}
  if(best<0)return;capture(i,NEU,best,3+((Math.random()*3)|0));}
@@ -48,7 +48,7 @@ function colTick(){
   if(o===me){const mm=1+.25*tierOf(o),ym=[.6,1,1.5][pol];gold+=n*.06*mm*ym;silv+=n*.02*mm*ym;oil+=n*.01*mm*ym;T[o]=Math.max(5,T[o]-n*.01);}
   else T[o]+=n*.02;
   if(CUN[o]>=70&&Math.random()<(CUN[o]>=90?1:.12))colRevolt(o);}
- if(yr>=1946&&!DECOL&&any){DECOL=true;say("🏴 Dekolonizatsiya to'lqini: mustamlakalarda mustaqillik talabi kuchaydi");}
+ if(yr>=1946&&!DECOL&&any){DECOL=true;sayC("🏴 Dekolonizatsiya to'lqini: mustamlakalarda mustaqillik talabi kuchaydi");}
  if(typeof wTier==='function'&&typeof FB!=='undefined'&&months%3===0){const wt=wTier();if(wt>=2&&wt<=6)for(let i=0;i<NEU;i++){if(i===me||cnt[i]<40||FB[i]<0||Math.random()>.1+.02*wt)continue;aiColonize(i);}}
  if(dirty){paint();dirty=false;}refreshMarks();}
 const _tkC=tick;tick=function(){_tkC();if(me<0||over)return;colTick();hud();draw();};
@@ -58,15 +58,15 @@ function colExpedition(cell,route,cost){if(gold<cost){note('Oltin yetmaydi');ret
 function colArrive(a){const i=ARMIES.indexOf(a);if(i>=0)ARMIES.splice(i,1);const t=a.route[a.route.length-1];
  if(co[t]!==NEU){T[me]+=a.n;note("Hudud egasi o'zgargan: ko'chmanchilar qaytdi");draw();return;}
  const tier=tierOf(me),p=cq(.5+.06*tier+(typeof qOf==='function'?(qOf(me)-1)*.3:0),.25,.92);
- if(Math.random()<p){const n=capture(me,NEU,t,3+Math.min(3,tier>>1));if(dirty){paint();dirty=false;}refreshMarks();say("🏴 Koloniya tashkil etildi: "+n+" katak"+(a.sea?" (dengiz ortida)":""));if(typeof sfx==='function')sfx('win');}
- else{T[me]+=Math.round(a.n*.3);say("❌ Ekspeditsiya mahalliy aholi qarshiligida barbod bo'ldi");if(typeof sfx==='function')sfx('lose');}
+ if(Math.random()<p){const n=capture(me,NEU,t,3+Math.min(3,tier>>1));if(dirty){paint();dirty=false;}refreshMarks();sayC("🏴 Koloniya tashkil etildi: "+n+" katak"+(a.sea?" (dengiz ortida)":""));if(typeof sfx==='function')sfx('win');}
+ else{T[me]+=Math.round(a.n*.3);sayC("❌ Ekspeditsiya mahalliy aholi qarshiligida barbod bo'ldi");if(typeof sfx==='function')sfx('lose');}
  draw();hud();}
 if(HAVEM){const _arC=arrive;arrive=function(a){if(!a.colony){_arC(a);return;}colArrive(a);};}
 function annexColony(d){if(gold<150){note('Oltin yetmaydi');return;}gold-=150;let n=0;for(let c=0;c<co.length;c++)if(co[c]===d){co[c]=me;mark(c);n++;}
  T[me]+=Math.round(T[d]*.3);T[d]=0;CUN[me]=cq(CUN[me]+15,0,100);
  if(typeof REP!=='undefined')REP=cq(REP-10,0,100);if(typeof REL!=='undefined')for(let i=0;i<NEU;i++)if(i!==me)REL[i]=cq(REL[i]-8,-100,100);
  if(typeof VAS!=='undefined')VAS[d]=0;if(typeof ALY!=='undefined')ALY[d]=-1;
- tgt=null;pn.style.display='none';dirty=true;paint();dirty=false;refreshMarks();say("🏴 "+N[K[d]][0]+" mustamlakaga aylantirildi: "+n+" katak");if(typeof sfx==='function')sfx('win');draw();hud();}
+ tgt=null;pn.style.display='none';dirty=true;paint();dirty=false;refreshMarks();sayC("🏴 "+N[K[d]][0]+" mustamlakaga aylantirildi: "+n+" katak");if(typeof sfx==='function')sfx('win');draw();hud();}
 function colConfirm(d){const run=()=>annexColony(d);
  if(typeof dpCard==='function')dpCard("🏴 Mustamlakaga aylantirish",N[K[d]][0]+" butun hududi sizning koloniyangiz bo'ladi (150💰). Norozilik oshadi, obro'ingiz va dunyo munosabati tushadi.",[["🏴 Ha, mustamlaka qilish",run],["Bekor qilish",null]]);else run();}
 function colPanel(){const cls=clustersOf(me);let n=0;cls.forEach(c=>n+=c.length);
@@ -79,7 +79,7 @@ const _poC=panelOwn;panelOwn=function(c){_poC(c);if(me<0)return;let n=0;for(cons
  const ex=pn.lastChild,add=(t,f)=>{pbtn(t,f);pn.insertBefore(pn.lastChild,ex);};
  if(CSET.has(c)&&co[c]===me&&pn.firstChild)pn.firstChild.textContent+=" | 🏴 Koloniya "+clusterOf(c).length+" katak | ⚡ "+Math.round(CUN[me])+"%";
  add('🏴 Koloniyalar',()=>colPanel());
- if(CSET.has(c)&&co[c]===me)add('🏳 Mustaqillik berish (obro\u2019 +8)',()=>{const cl=clusterOf(c);for(const k of cl){co[k]=NEU;CSET.delete(k);COW.delete(k);}CUN[me]=cq(CUN[me]-10,0,100);if(typeof REP!=='undefined')REP=cq(REP+8,0,100);dirty=true;paint();dirty=false;refreshMarks();pn.style.display='none';say('🏳 '+cl.length+' katak mustaqil bo\u2018ldi');draw();hud();});};
+ if(CSET.has(c)&&co[c]===me)add('🏳 Mustaqillik berish (obro\u2019 +8)',()=>{const cl=clusterOf(c);for(const k of cl){co[k]=NEU;CSET.delete(k);COW.delete(k);}CUN[me]=cq(CUN[me]-10,0,100);if(typeof REP!=='undefined')REP=cq(REP+8,0,100);dirty=true;paint();dirty=false;refreshMarks();pn.style.display='none';sayC('🏳 '+cl.length+' katak mustaqil bo\u2018ldi');draw();hud();});};
 const _peC=panelEnemy;panelEnemy=function(){_peC();if(me<0||!tgt||tgt.fleet||tgt.d===undefined||tgt.c==null||!pn.firstChild)return;const d=tgt.d,ex=pn.lastChild,add=(t,f)=>{pbtn(t,f);pn.insertBefore(pn.lastChild,ex);};
  if(d===NEU&&HAVEM){const route=findRoute(tgt.c);if(route){const cost=Math.round(80*(1+.15*tierOf(me))),cell=tgt.c;add("🏴 Koloniya ekspeditsiyasi ("+cost+"💰, 20 ko'chmanchi)",()=>colExpedition(cell,route,cost));}else add("🏴 Ekspeditsiya: yo'l yo'q (dengiz uchun kema kerak)",()=>{});}
  else if(d<NEU){const ratio=typeof dpRat==='function'?dpRat(d):T[me]/Math.max(1,T[d]),sub=(typeof VAS!=='undefined'&&VAS[d])||capLost[d];if(sub&&ratio>=1.5&&cnt[d]>0)add("🏴 Mustamlakaga aylantirish (150💰)",()=>colConfirm(d));}};

@@ -1,13 +1,13 @@
 (function(){
 if(typeof HIRES==='undefined'||typeof Path2D==='undefined')return;
-const w=HIRES.w,h=HIRES.h,QSk=w/W;
-const M=new Uint8Array(w*h);
-HIRES.rows.forEach((runs,y)=>{let x=0,v=0;for(const r of runs){if(v)M.fill(1,y*w+x,y*w+x+r);x+=r;v^=1;}});
-const g=(i,j)=>i<0||j<0||i>=w||j>=h?0:M[j*w+i];
-const SW=w+2,NH=(h+2)*SW,nb1=new Int32Array(NH*2).fill(-1),nb2=new Int32Array(NH*2).fill(-1);
+const wC=HIRES.w,h=HIRES.h,QSk=wC/W;
+const M=new Uint8Array(wC*h);
+HIRES.rows.forEach((runs,y)=>{let x=0,v=0;for(const r of runs){if(v)M.fill(1,y*wC+x,y*wC+x+r);x+=r;v^=1;}});
+const g=(i,j)=>i<0||j<0||i>=wC||j>=h?0:M[j*wC+i];
+const SW=wC+2,NH=(h+2)*SW,nb1=new Int32Array(NH*2).fill(-1),nb2=new Int32Array(NH*2).fill(-1);
 const Hk=(i,j)=>(j+1)*SW+(i+1),Vk=(i,j)=>NH+(j+1)*SW+(i+1);
 const con=(u,v)=>{if(nb1[u]<0)nb1[u]=v;else nb2[u]=v;if(nb1[v]<0)nb1[v]=u;else nb2[v]=u;};
-for(let j=-1;j<h;j++)for(let i=-1;i<w;i++){
+for(let j=-1;j<h;j++)for(let i=-1;i<wC;i++){
  const a=g(i,j),b=g(i+1,j),cc=g(i+1,j+1),dd=g(i,j+1),k=a|(b<<1)|(cc<<2)|(dd<<3);if(k===0||k===15)continue;
  const T=Hk(i,j),B=Hk(i,j+1),L=Vk(i,j),R=Vk(i+1,j);
  switch(k){case 1:case 14:con(L,T);break;case 2:case 13:con(T,R);break;case 3:case 12:con(L,R);break;case 4:case 11:con(R,B);break;case 6:case 9:con(T,B);break;case 7:case 8:con(L,B);break;case 5:con(L,T);con(R,B);break;case 10:con(T,R);con(L,B);break;}}

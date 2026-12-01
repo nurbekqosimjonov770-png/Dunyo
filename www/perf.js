@@ -10,10 +10,10 @@ function setLv(n,auto){window.PERF=n;try{localStorage.setItem('perfLv',n);}catch
  try{msg='⚡ Grafika: '+LV[n]+(auto?' (avtomatik: telefon sekinlashdi)':'');mt=Date.now()+5000;hud();}catch(e){}draw();}
 btn.onclick=()=>setLv((window.PERF+1)%3,false);
 {const bot=document.getElementById('bot'),sp=document.getElementById('sp');bot.insertBefore(btn,sp);}
-const mark=()=>{window.INTER=true;clearTimeout(itm);itm=setTimeout(()=>{window.INTER=false;draw();},220);};
-cv.addEventListener('pointerdown',mark,true);
-cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')mark();},true);
-['zi','zo'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',mark,true);});
+const markP=()=>{window.INTER=true;clearTimeout(itm);itm=setTimeout(()=>{window.INTER=false;draw();},220);};
+cv.addEventListener('pointerdown',markP,true);
+cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')markP();},true);
+['zi','zo'].forEach(id=>{const b=document.getElementById(id);if(b)b.addEventListener('click',markP,true);});
 const D0=draw,MIND=[16,34,80];
 draw=function(){if(dReq)return;if(typeof inB!=='undefined'&&inB)return;dReq=true;
  const run=()=>requestAnimationFrame(()=>{dReq=false;if(typeof inB!=='undefined'&&inB)return;const t0=performance.now();try{D0();}catch(e){}lastD=performance.now();

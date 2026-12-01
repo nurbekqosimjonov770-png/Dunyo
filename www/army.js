@@ -3,7 +3,7 @@ if(typeof findRoute!=='function'||typeof autoWarX!=='function'||typeof effA!=='f
 if(E.y===1400&&NM.I&&NM.I[1].indexOf("Mirzo Ulug'bek")<0)NM.I[1].push("Mirzo Ulug'bek");
 const ARM=[],ZR=5;let ARMID=1,PICK=null,PARM=null,ABOX=null,PBAR=null;
 const hr=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return((h>>>0)%1000)/1000;};
-const say=t=>{msg=t;mt=Date.now()+7000;hud();};
+const sayA=t=>{msg=t;mt=Date.now()+7000;hud();};
 const aSp=()=>typeof armySp==='function'?armySp():2.6;
 const cmdList=()=>{const nm=NM[K[me]],L=[[nm[0],1.15,true]];nm[1].forEach(g=>L.push([g,+(.95+.3*hr(g)).toFixed(2),false]));return L;};
 const armSum=()=>ARM.reduce((s,a)=>s+a.n,0),reserve=()=>Math.max(0,Math.floor(T[me]-armSum())),busy=nm=>ARM.some(a=>a.cmd===nm),freeCmds=()=>cmdList().filter(c=>!busy(c[0]));
@@ -12,7 +12,7 @@ function place(c){if(c==null||c<0)return"poytaxt";const x=c%W,y=(c/W)|0,yr=E.y+M
  if(b)return typeof cityNm==='function'?cityNm(b,yr):b[0];return(co[c]===NEU?"ochiq yer":co[c]===me?"o'z hudud":"hudud")+" ("+x+","+y+")";}
 const statusOf=a=>a.st==="march"?(a.mode==="atk"?"⚔ hujumga yo'lda":"🛡 "+place(a.route[a.route.length-1])+" mudofaasiga yo'lda"):a.st==="guard"?"🛡 "+place(a.cell)+" mudofaasida":"poytaxtda kutmoqda";
 function resume(){hud();draw();if(me>=0&&!over&&!(typeof inB!=='undefined'&&inB)&&!(typeof battling!=='undefined'&&battling)&&!PICK&&!PARM)start();}
-function ac(title,body,opts){clearInterval(timer);
+function acA(title,body,opts){clearInterval(timer);
  if(!ABOX){ABOX=document.createElement('div');ABOX.style.cssText='position:fixed;inset:0;background:#000b;z-index:8;display:flex;align-items:center;justify-content:center;color:#fff';document.body.appendChild(ABOX);}
  ABOX.style.display='flex';ABOX.innerHTML='';const bx=document.createElement('div');bx.style.cssText='background:#10253a;border:2px solid #fc6;border-radius:12px;padding:14px;width:86%;max-width:480px;max-height:84%;overflow:auto;text-align:center';
  const h=document.createElement('div');h.style.cssText='font-size:17px;font-weight:bold;margin-bottom:8px';h.textContent=title;
@@ -23,17 +23,17 @@ function ac(title,body,opts){clearInterval(timer);
 function manager(){const cp=typeof CAPC!=='undefined'?CAPC[me]:-1,lines=["👑 "+NM[K[me]][0]+": zaxira "+reserve()+" askar ("+place(cp)+"da, hukmdor qo'l ostida)"];
  ARM.forEach(a=>lines.push("🎖 "+a.cmd+" (★"+a.sk.toFixed(2)+"): "+Math.round(a.n)+" askar, "+statusOf(a)));
  const opts=ARM.map(a=>["🎖 "+a.cmd+" · "+Math.round(a.n)+" · "+statusOf(a),()=>armyMenu(a)]);
- opts.push(["➕ Yangi qo'shin tayinlash",()=>newArmy(null)]);opts.push(["Yopish",null]);ac("🎖 Qo'shinlar va sarkardalar",lines.join("\n"),opts);}
-function armyMenu(a){ac("🎖 "+a.cmd,"★"+a.sk.toFixed(2)+" | "+Math.round(a.n)+" askar | "+statusOf(a),[
+ opts.push(["➕ Yangi qo'shin tayinlash",()=>newArmy(null)]);opts.push(["Yopish",null]);acA("🎖 Qo'shinlar va sarkardalar",lines.join("\n"),opts);}
+function armyMenu(a){acA("🎖 "+a.cmd,"★"+a.sk.toFixed(2)+" | "+Math.round(a.n)+" askar | "+statusOf(a),[
  ["📍 Boshqa joyga yuborish",()=>startPick({cmd:a.cmd,sk:a.sk,n:a.n,arm:a})],
- ["➕ +50 askar (zaxiradan)",()=>{const k=Math.min(50,reserve());if(k<=0)say("Zaxira bo'sh");else{a.n+=k;say("🎖 "+a.cmd+" qo'shiniga +"+k+" askar");}manager();}],
- ["➖ Tarqatish (zaxiraga qaytarish)",()=>{const i=ARM.indexOf(a);if(i>=0)ARM.splice(i,1);say("🎖 "+a.cmd+" qo'shini zaxiraga qaytdi");manager();}],
+ ["➕ +50 askar (zaxiradan)",()=>{const k=Math.min(50,reserve());if(k<=0)sayA("Zaxira bo'sh");else{a.n+=k;sayA("🎖 "+a.cmd+" qo'shiniga +"+k+" askar");}manager();}],
+ ["➖ Tarqatish (zaxiraga qaytarish)",()=>{const i=ARM.indexOf(a);if(i>=0)ARM.splice(i,1);sayA("🎖 "+a.cmd+" qo'shini zaxiraga qaytdi");manager();}],
  ["Orqaga",()=>manager()]]);}
-function newArmy(fT){const fc=freeCmds();if(!fc.length){say("Barcha sarkardalar band");return;}if(reserve()<20){say("Zaxirada askar kam (kamida 20)");return;}
- ac("➕ Sarkarda tanlang","Zaxira: "+reserve()+" askar. Qo'shinni kim boshqaradi?",fc.map(c=>[(c[2]?"👑 ":"🎖 ")+c[0]+" (★"+c[1].toFixed(2)+")",()=>sizeStep(c,fT)]).concat([["Orqaga",()=>fT?null:manager()]]));}
+function newArmy(fT){const fc=freeCmds();if(!fc.length){sayA("Barcha sarkardalar band");return;}if(reserve()<20){sayA("Zaxirada askar kam (kamida 20)");return;}
+ acA("➕ Sarkarda tanlang","Zaxira: "+reserve()+" askar. Qo'shinni kim boshqaradi?",fc.map(c=>[(c[2]?"👑 ":"🎖 ")+c[0]+" (★"+c[1].toFixed(2)+")",()=>sizeStep(c,fT)]).concat([["Orqaga",()=>fT?null:manager()]]));}
 function sizeStep(c,fT){const r=reserve();let sz=[50,100,200,400].filter(s=>s<=r);const h=Math.floor(r/2);if(h>=20&&!sz.includes(h))sz.push(h);if(r>=20&&!sz.includes(r))sz.push(r);
- if(!sz.length){say("Zaxirada askar kam");return;}sz.sort((a,b)=>a-b);
- ac("🪖 "+c[0]+": qo'shin hajmi","Zaxira: "+r+" askar.",sz.map(s=>[s+" askar",()=>{const sp={cmd:c[0],sk:c[1],n:s,arm:null};if(fT)atkTo(sp,fT);else startPick(sp);}]).concat([["Orqaga",()=>newArmy(fT)]]));}
+ if(!sz.length){sayA("Zaxirada askar kam");return;}sz.sort((a,b)=>a-b);
+ acA("🪖 "+c[0]+": qo'shin hajmi","Zaxira: "+r+" askar.",sz.map(s=>[s+" askar",()=>{const sp={cmd:c[0],sk:c[1],n:s,arm:null};if(fT)atkTo(sp,fT);else startPick(sp);}]).concat([["Orqaga",()=>newArmy(fT)]]));}
 function pickBar(show){if(!PBAR){PBAR=document.createElement('div');PBAR.style.cssText='position:fixed;top:60px;left:8px;right:8px;z-index:6;background:#000d;border:2px solid #fc6;border-radius:10px;padding:8px;color:#fff;font-size:14px;text-align:center;display:none';document.body.appendChild(PBAR);}
  if(!show){PBAR.style.display='none';return;}PBAR.innerHTML='';const t=document.createElement('div');t.textContent="📍 "+PICK.cmd+" ("+Math.round(PICK.n)+" askar): qayerga yuboramiz? Xaritada joyni bosing (o'z yoki ochiq hudud = mudofaa, dushman hududi = hujum)";
  const b=document.createElement('button');b.textContent='✖ Bekor qilish';b.style.cssText='margin-top:6px;padding:8px 14px;font-size:15px;border:0;border-radius:8px';b.onclick=endPick;PBAR.appendChild(t);PBAR.appendChild(b);PBAR.style.display='block';}
@@ -48,7 +48,7 @@ function dispatchArmy(sp,mode,t,route,sea,pc){let a=sp.arm;
  if(a){a.route=route;a.p=0;a.st="march";a.mode=mode;a.sea=sea;a.piece=mode==="atk"?pc:null;a.cell=null;}
  else{if(reserve()<sp.n){note("Zaxira yetmaydi");pn.style.display="none";resume();return;}
   a={id:ARMID++,cmd:sp.cmd,sk:sp.sk,n:sp.n,st:"march",route,p:0,mode,sea,piece:mode==="atk"?pc:null,cell:null};ARM.push(a);}
- pn.style.display="none";tgt=null;say("🎖 "+a.cmd+" "+Math.round(a.n)+" askar bilan "+(mode==="atk"?"hujumga":"mudofaaga")+" yo'lga chiqdi ("+route.length+" katak)");
+ pn.style.display="none";tgt=null;sayA("🎖 "+a.cmd+" "+Math.round(a.n)+" askar bilan "+(mode==="atk"?"hujumga":"mudofaaga")+" yo'lga chiqdi ("+route.length+" katak)");
  if(typeof sfx==='function')sfx('horn');resume();draw();}
 function atkTo(sp,fT){const route=findRoute(fT.c);if(!route){note("Yo'l topilmadi (dengiz uchun kema kerak)");return;}
  dispatchArmy(sp,'atk',fT.c,route,route.some(k=>co[k]===SEA),fT.piece!=null?fT.piece:(GR[fT.c]>=0?GR[fT.c]:null));}
@@ -71,16 +71,16 @@ function sendDlg(){if(!tgt||tgt.d===undefined||tgt.c==null)return;const d=tgt.d,
  ARM.filter(a=>a.st!=='march').forEach(a=>opts.push(["🎖 "+a.cmd+" · "+Math.round(a.n)+" askar ("+statusOf(a)+") → hujum",()=>atkTo({cmd:a.cmd,sk:a.sk,n:a.n,arm:a},fT)]));
  if(freeCmds().length&&reserve()>=20)opts.push(["➕ Yangi qo'shin tayinlash (zaxira "+reserve()+")",()=>newArmy(fT)]);
  opts.push(["Bekor qilish",null]);
- ac("⚔ Hujum: "+(d<NEU?N[K[d]][0]:"ochiq yer"),"Qaysi sarkarda qo'shin bilan hujum qiladi? Natija sarkarda mahorati va qo'shin soniga bog'liq. Zaxira: "+reserve()+" askar."+(ARM.length||freeCmds().length?"":"\nSarkarda yo'q."),opts);}
+ acA("⚔ Hujum: "+(d<NEU?N[K[d]][0]:"ochiq yer"),"Qaysi sarkarda qo'shin bilan hujum qiladi? Natija sarkarda mahorati va qo'shin soniga bog'liq. Zaxira: "+reserve()+" askar."+(ARM.length||freeCmds().length?"":"\nSarkarda yo'q."),opts);}
 function apos(a){if(a.st==='march'){const L=a.route.length-1,i=Math.min(L,Math.floor(a.p)),j=Math.min(L,i+1),f=a.p-i,c1=a.route[i],c2=a.route[j];return[(c1%W)+.5+((c2%W)-(c1%W))*f,((c1/W)|0)+.5+(((c2/W)|0)-((c1/W)|0))*f];}
  if(a.st==='guard'&&a.cell!=null)return[(a.cell%W)+.5,((a.cell/W)|0)+.5];return null;}
 function arrive2(a){const t=a.route[a.route.length-1],o=co[t];
  if(a.mode==='atk'){
-  if(o===me||o===SEA||(o<NEU&&allied(me,o))){a.st='guard';a.cell=t;say("🎖 "+a.cmd+": nishon sizniki yoki ittifoqchiniki, qo'shin "+place(t)+"da mudofaaga tayyor");return;}
-  if(o<NEU&&(peace[o]>months||(typeof peaceMode!=='undefined'&&peaceMode))){a.st='idle';a.cell=null;say("🎖 "+a.cmd+": tinchlik tufayli hujum bekor qilindi");return;}
+  if(o===me||o===SEA||(o<NEU&&allied(me,o))){a.st='guard';a.cell=t;sayA("🎖 "+a.cmd+": nishon sizniki yoki ittifoqchiniki, qo'shin "+place(t)+"da mudofaaga tayyor");return;}
+  if(o<NEU&&(peace[o]>months||(typeof peaceMode!=='undefined'&&peaceMode))){a.st='idle';a.cell=null;sayA("🎖 "+a.cmd+": tinchlik tufayli hujum bekor qilindi");return;}
   PARM=a;const d=o,Td=d===NEU?25+Math.random()*25:T[d]*.55,fort=d<NEU&&fortAt(t,d);clearInterval(timer);tgt=null;pn.style.display='none';
   startBattle({a:me,d,cell:t,commit:Math.round(a.n*a.sk),Td,fort,sea:a.sea,ships,piece:a.piece,arm:a});return;}
- a.st='guard';a.cell=t;say("🎖 "+a.cmd+" "+place(t)+" mudofaasiga yetib keldi ("+Math.round(a.n)+" askar)");if(typeof sfx==='function')sfx('win');}
+ a.st='guard';a.cell=t;sayA("🎖 "+a.cmd+" "+place(t)+" mudofaasiga yetib keldi ("+Math.round(a.n)+" askar)");if(typeof sfx==='function')sfx('win');}
 setInterval(()=>{if(me<0||over||!speed||!ARM.length)return;
  if((typeof inB!=='undefined'&&inB)||(typeof battling!=='undefined'&&battling)||PARM)return;
  if(typeof DPB!=='undefined'&&DPB&&DPB.style.display!=='none')return;if(typeof DPO!=='undefined'&&DPO&&DPO.style.display!=='none')return;if(ABOX&&ABOX.style.display!=='none')return;
@@ -94,26 +94,26 @@ const _awx=autoWarX;autoWarX=function(a,d,n,cm,Td){
  if(me>=0&&a!==me&&(d===me||d===NEU)&&!allied(me,a)){const g=garr(n);
   if(g.list.length){g.list.sort((p,q)=>q.n-p.n);const nm=g.list[0].cmd,pl=place(n);
    const A=effA(a,cm,n)*(.75+Math.random()*.5),D=pw(g.G)*qOf(me)*g.sk*1.3*terr(n)*(.75+Math.random()*.5);
-   if(A<D){T[a]=Math.max(1,T[a]-cm*.3);lose(g.list,cm*.12);say("🛡 "+nm+" "+pl+"ni himoya qildi: "+N[K[a]][0]+" hujumi qaytarildi");if(typeof sfx==='function')sfx('clash');return 0;}
-   lose(g.list,cm*.25);Td+=g.G*1.5;say("⚠️ "+N[K[a]][0]+" "+pl+"dagi "+nm+" mudofaasini yorib o'tdi");}}
+   if(A<D){T[a]=Math.max(1,T[a]-cm*.3);lose(g.list,cm*.12);sayA("🛡 "+nm+" "+pl+"ni himoya qildi: "+N[K[a]][0]+" hujumi qaytarildi");if(typeof sfx==='function')sfx('clash');return 0;}
+   lose(g.list,cm*.25);Td+=g.G*1.5;sayA("⚠️ "+N[K[a]][0]+" "+pl+"dagi "+nm+" mudofaasini yorib o'tdi");}}
  return _awx(a,d,n,cm,Td);};
 if(typeof aiOK==='function'){const _ok=aiOK;aiOK=function(o,q,n,c,Td){if(me>=0&&(q===me||q===NEU)&&!allied(me,o)){const g=garr(n);if(g.list.length)Td+=g.G*1.5;}return _ok(o,q,n,c,Td);};}
 const _bdA=battleDone;battleDone=function(o,sa,sd,bonus){const r=_bdA(o,sa,sd,bonus);if(o.arm){const a=o.arm;a.n=Math.max(0,a.n-Math.round(r.lossA/a.sk));}return r;};
-const _sbA=startBattle;startBattle=function(o){_sbA(o);if(o.arm&&typeof toast==='function')toast("🎖 "+o.arm.cmd+" (★"+o.arm.sk.toFixed(2)+") boshchiligida "+Math.round(o.arm.n)+" askar hujumda");};
-const _abA=afterBattle;afterBattle=function(){const a=PARM;PARM=null;
+const _sbAr=startBattle;startBattle=function(o){_sbAr(o);if(o.arm&&typeof toast==='function')toast("🎖 "+o.arm.cmd+" (★"+o.arm.sk.toFixed(2)+") boshchiligida "+Math.round(o.arm.n)+" askar hujumda");};
+const _abAr=afterBattle;afterBattle=function(){const a=PARM;PARM=null;
  if(a){const t=a.route[a.route.length-1];
   if(a.n<8){const i=ARM.indexOf(a);if(i>=0)ARM.splice(i,1);msg="💀 "+a.cmd+" qo'shini yo'q bo'ldi (sarkarda omon qoldi)";mt=Date.now()+7000;}
   else if(co[t]===me){a.st='guard';a.cell=t;}else{a.st='idle';a.cell=null;}}
- _abA();};
+ _abAr();};
 const _lA=launch;launch=function(){if(tgt&&tgt.fleet){_lA();return;}sendDlg();};
 function armyPanel(a){showPanel("🎖 "+a.cmd+" (★"+a.sk.toFixed(2)+") | "+Math.round(a.n)+" askar | "+statusOf(a));
  pbtn("📍 Boshqa joyga yuborish",()=>startPick({cmd:a.cmd,sk:a.sk,n:a.n,arm:a}));
- pbtn("➖ Tarqatish (zaxiraga)",()=>{const i=ARM.indexOf(a);if(i>=0)ARM.splice(i,1);pn.style.display='none';say("🎖 "+a.cmd+" qo'shini zaxiraga qaytdi");draw();});
+ pbtn("➖ Tarqatish (zaxiraga)",()=>{const i=ARM.indexOf(a);if(i>=0)ARM.splice(i,1);pn.style.display='none';sayA("🎖 "+a.cmd+" qo'shini zaxiraga qaytdi");draw();});
  pbtn("🎖 Qo'shinlar",manager);pbtn('✖',()=>{pn.style.display='none';});}
 const _tpA=tap;tap=function(px,py){if(PICK){pickTap(px,py);return;}
  if(me>=0&&!over){const c=c0*sc;for(const a of ARM){const p=apos(a);if(!p)continue;if(Math.hypot(px-(ox+p[0]*c),py-(oy+p[1]*c))<22){tgt=null;armyPanel(a);draw();return;}}}
  _tpA(px,py);};
-const _peA=panelEnemy;panelEnemy=function(){_peA();if(!tgt||tgt.fleet||tgt.d===undefined||tgt.c==null)return;
+const _peAr=panelEnemy;panelEnemy=function(){_peAr();if(!tgt||tgt.fleet||tgt.d===undefined||tgt.c==null)return;
  if(tgt.d<NEU&&allied(me,tgt.d))return;
  [...pn.children].forEach(el=>{if(el.tagName==='BUTTON'&&(/^(✅)?\d+%$/.test(el.textContent)||el.textContent.indexOf('Hujum')>=0))el.remove();});
  if(tgt.ok){const ex=pn.lastChild;pbtn("⚔ Qo'shin yuborish (sarkarda tayinlash)",sendDlg);pn.insertBefore(pn.lastChild,ex);}};
@@ -130,9 +130,9 @@ function drawArmy(c){if(me<0||!ARM.length)return;cx.textAlign='center';cx.textBa
   cx.font='bold '+(r*.72)+'px sans-serif';cx.lineWidth=3;cx.strokeStyle='#000b';cx.strokeText(fmt(a.n),x,y+r+8);cx.fillStyle='#fff';cx.fillText(fmt(a.n),x,y+r+8);
   if(c>=2.2){cx.font='bold '+Math.min(12,r*.75)+'px sans-serif';cx.strokeText(a.cmd,x,y-r-7);cx.fillStyle='#ffd';cx.fillText(a.cmd,x,y-r-7);}}}
 const _dfA=drawFleets;drawFleets=function(c){_dfA(c);drawArmy(c);};
-const _tkA=tick;tick=function(){if(me>=0&&ARM.length){const s=armSum();if(s>T[me]+1){const f=Math.max(0,T[me])/s;ARM.forEach(a=>{a.n=Math.floor(a.n*f);});for(let i=ARM.length-1;i>=0;i--)if(ARM[i].n<8)ARM.splice(i,1);}}_tkA();};
-const _inA=intro;intro=function(i){ARM.length=0;ARMID=1;PICK=null;PARM=null;pickBar(false);_inA(i);};
-const _svA=save;save=function(){_svA();try{const k='d1775y'+E.y,sv=JSON.parse(localStorage.getItem(k));if(!sv)return;sv.arm=ARM;localStorage.setItem(k,JSON.stringify(sv));}catch(e){}};
-const _ldA=load;load=function(sv){_ldA(sv);ARM.length=0;(sv.arm||[]).forEach(a=>ARM.push(a));ARMID=1+Math.max(0,...ARM.map(a=>a.id||0));PICK=null;PARM=null;};
+const _tkAr=tick;tick=function(){if(me>=0&&ARM.length){const s=armSum();if(s>T[me]+1){const f=Math.max(0,T[me])/s;ARM.forEach(a=>{a.n=Math.floor(a.n*f);});for(let i=ARM.length-1;i>=0;i--)if(ARM[i].n<8)ARM.splice(i,1);}}_tkAr();};
+const _inAr=intro;intro=function(i){ARM.length=0;ARMID=1;PICK=null;PARM=null;pickBar(false);_inAr(i);};
+const _svAr=save;save=function(){_svAr();try{const k='d1775y'+E.y,sv=JSON.parse(localStorage.getItem(k));if(!sv)return;sv.arm=ARM;localStorage.setItem(k,JSON.stringify(sv));}catch(e){}};
+const _ldAr=load;load=function(sv){_ldAr(sv);ARM.length=0;(sv.arm||[]).forEach(a=>ARM.push(a));ARMID=1+Math.max(0,...ARM.map(a=>a.id||0));PICK=null;PARM=null;};
 {const bb=document.createElement('button');bb.textContent='🎖';bb.onclick=()=>{if(me>=0&&!over)manager();};document.getElementById('bot').insertBefore(bb,document.getElementById('sp'));}
 })();
