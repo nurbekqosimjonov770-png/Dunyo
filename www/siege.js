@@ -160,7 +160,7 @@ function step(dt){
  else if(b.tm>=LIM||(!live&&b.P<12))end(false);
 }
 function ui(close){
- if(close){if(OV){cancelAnimationFrame(OV.raf);OV.el.remove();OV=null;}return;}
+ if(close){if(OV){try{if(OV.d3&&OV.d3.dispose)OV.d3.dispose();}catch(e){}cancelAnimationFrame(OV.raf);OV.el.remove();OV=null;}return;}
  const el=document.createElement('div');
  el.style.cssText='position:fixed;inset:0;z-index:99999;background:#1c2b18;touch-action:none;user-select:none;font-family:sans-serif';
  const cv=document.createElement('canvas');cv.style.cssText='position:absolute;inset:0;width:100%;height:100%';
@@ -177,6 +177,7 @@ function ui(close){
  sync();
  el.append(cv,top,bot);document.body.appendChild(el);
  OV={el,cv,c:cv.getContext('2d'),info,raf:0,last:performance.now(),sc:1,ox:0,oy:0};
+ if(window.S3D)try{S3D.attach(OV,{get b(){return BT},put,aim:(x,y)=>{BT.aim={x,y}},say,C:{WW,WH,WX,ZN,KX,KY,LYS,Y0,Y1,LIM}});}catch(e){console.log('3d',e);}
  cv.onpointerdown=e=>{
   if(!BT||BT.done)return;
   const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-OV.ox)/OV.sc,y=(e.clientY-r.top-OV.oy)/OV.sc;
@@ -192,7 +193,7 @@ function loop(t){
  if(!BT)return;
  dr();OV.raf=requestAnimationFrame(loop);
 }
-function dr(){
+function dr(){if(OV&&OV.d3&&OV.d3.on){OV.d3.draw();return;}
  const b=BT,o=OV,c=o.c,dpr=devicePixelRatio||1,cw=innerWidth,ch=innerHeight;
  const pw=Math.round(cw*dpr),ph=Math.round(ch*dpr);
  if(o.cv.width!==pw||o.cv.height!==ph){o.cv.width=pw;o.cv.height=ph;}
