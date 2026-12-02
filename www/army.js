@@ -118,7 +118,7 @@ const _peAr=panelEnemy;panelEnemy=function(){_peAr();if(!tgt||tgt.fleet||tgt.d==
  [...pn.children].forEach(el=>{if(el.tagName==='BUTTON'&&(/^(✅)?\d+%$/.test(el.textContent)||el.textContent.indexOf('Hujum')>=0))el.remove();});
  if(tgt.ok){const ex=pn.lastChild;pbtn("⚔ Qo'shin yuborish (sarkarda tayinlash)",sendDlg);pn.insertBefore(pn.lastChild,ex);}};
 const _poA=panelOwn;panelOwn=function(c){_poA(c);const ex=pn.lastChild;pbtn("🎖 Qo'shinlar",manager);pn.insertBefore(pn.lastChild,ex);};
-function drawArmy(c){if(me<0||!ARM.length)return;cx.textAlign='center';cx.textBaseline='middle';
+function drawArmy(c){if(window.ARX&&ARX.draw&&ARX.draw(c))return;if(me<0||!ARM.length)return;cx.textAlign='center';cx.textBaseline='middle';
  for(const a of ARM){const p=apos(a);if(!p)continue;const x=ox+p[0]*c,y=oy+p[1]*c;
   if(a.st==='march'){const L=a.route.length-1,lk=a.route[L];cx.strokeStyle=a.mode==='atk'?'#f84':'#6cf';cx.lineWidth=2;cx.setLineDash([5,5]);cx.beginPath();cx.moveTo(x,y);
    for(let k=Math.floor(a.p)+1;k<L;k+=2){const q=a.route[k];cx.lineTo(ox+((q%W)+.5)*c,oy+(((q/W)|0)+.5)*c);}cx.lineTo(ox+((lk%W)+.5)*c,oy+(((lk/W)|0)+.5)*c);cx.stroke();cx.setLineDash([]);}
@@ -135,4 +135,5 @@ const _inAr=intro;intro=function(i){ARM.length=0;ARMID=1;PICK=null;PARM=null;pic
 const _svAr=save;save=function(){_svAr();try{const k='d1775y'+E.y,sv=JSON.parse(localStorage.getItem(k));if(!sv)return;sv.arm=ARM;localStorage.setItem(k,JSON.stringify(sv));}catch(e){}};
 const _ldAr=load;load=function(sv){_ldAr(sv);ARM.length=0;(sv.arm||[]).forEach(a=>ARM.push(a));ARMID=1+Math.max(0,...ARM.map(a=>a.id||0));PICK=null;PARM=null;};
 {const bb=document.createElement('button');bb.textContent='🎖';bb.onclick=()=>{if(me>=0&&!over)manager();};document.getElementById('bot').insertBefore(bb,document.getElementById('sp'));}
+try{window.ARX=Object.assign(window.ARX||{},{ARM:ARM,dispatch:dispatchArmy,route:armRoute,apos:apos,place:place,menu:armyMenu});}catch(e){console.log('ARX',e);}
 })();
