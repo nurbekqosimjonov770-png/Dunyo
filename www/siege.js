@@ -41,58 +41,6 @@ function mon(s){
  T[me]=Math.max(1,T[me]-l);s.f=Math.max(0,s.f-l);
  T[s.d]=Math.max(1,T[s.d]*.988);s.food--;
  if(s.f<20){lift(s,"qo'shin tugab qoldi");return;}
- if(s.food<=0){won(s,true)
-~/dunyo
-cd~/dunyo
-cd ~/dunyo
-.exit
-cd ~/dunyo
-~/dunyo $
-cd ~/dunyo
-cat > www/siege.js <<'EOF'
-(()=>{
-const say=t=>{msg=t;mt=Date.now()+7000;hud();};
-const SG=[];let lm=typeof months==='number'?months:0,BT=null,OV=null;
-const nm=d=>N[K[d]][0];
-const hh=a=>{let h=(a*374761393+668265263)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967295;};
-const nearCap=(d,c)=>{const p=CAPC[d];return p>=0&&Math.hypot(c%W-p%W,((c/W)|0)-((p/W)|0))<=8;};
-function lvOf(d,c){let l=1+Math.floor(hh(c)*2);if(nearCap(d,c))l=3;if(E.y>=1300&&hh(c+5)<.35)l++;return Math.min(4,l);}
-const wn=s=>(nearCap(s.d,s.c)?"Poytaxt":"Viloyat qal'asi")+" ("+nm(s.d)+")";
-const sgAt=c=>SG.find(s=>s.c===c);
-const okD=d=>me>=0&&d>=0&&d<NEU&&d!==me&&!allied(me,d)&&!(peace[d]>months);
-const okS=s=>okD(s.d)&&co[s.c]===s.d;
-const rm=s=>{const i=SG.indexOf(s);if(i>=0)SG.splice(i,1);};
-function sgStart(d,c){
- if(!okD(d)){say("Qamal qilib bo'lmaydi");return;}
- if(sgAt(c)){say("Bu yerda qamal davom etmoqda");return;}
- if(SG.length>=2){say("Bir vaqtda ko'pi bilan 2 ta qamal");return;}
- const f=Math.floor(T[me]*.35);if(f<30){say("Qamal uchun qo'shin yetmaydi");return;}
- const lv=lvOf(d,c),F=4+2*lv,s={d,c,f,lv,food:F,F0:F,m:0};
- SG.push(s);say("🏰 "+wn(s)+" qamal qilindi: "+f+" askar, qal'a ★"+lv);dirty=true;
-}
-function lift(s,t){rm(s);say("🏳 "+wn(s)+": "+t);}
-function won(s,h){
- rm(s);const n=capture(me,s.d,s.c,3);
- if(h)T[me]=Math.max(1,T[me]-s.f*.05);
- say("🏰 "+wn(s)+(h?" ochlikdan taslim bo'ldi!":" shturm bilan olindi!")+(n?"":" (hudud o'zgarmadi)"));dirty=true;
-}
-function after(s,w,r){
- const l=s.f*r*.6;T[me]=Math.max(1,T[me]-l);s.f=Math.max(0,s.f-l);
- if(SG.indexOf(s)<0)return;
- if(w){T[s.d]=Math.max(1,T[s.d]*.85);won(s,false);}
- else{T[s.d]=Math.max(1,T[s.d]*.93);say("💥 Shturm qaytarildi: "+Math.round(l)+" askar yo'qoldi");if(s.f<20)lift(s,"qo'shin tugadi");}
-}
-function ask(s){
- dpCard("🏰 "+wn(s),"Qal'a ★"+s.lv+" | qamal "+s.m+" oy | oziq "+s.food+" oy | sizning kuchingiz "+Math.round(s.f)+". Oziq kamaygan sari himoyachi zaiflashadi.",
-  [["⚔ Shturm (jang oynasi)",()=>battle(s)],["⏳ Kutish",null],["🏳 Qamalni olib tashlash",()=>lift(s,"qamal olib tashlandi")]]);
-}
-function mon(s){
- if(!okS(s)){lift(s,"qamal o'z-o'zidan tugadi");return;}
- s.m++;s.f=Math.min(s.f,Math.floor(T[me]));
- const w=[11,0,1].includes(((months%12)+12)%12)?2:1,l=s.f*.02*w;
- T[me]=Math.max(1,T[me]-l);s.f=Math.max(0,s.f-l);
- T[s.d]=Math.max(1,T[s.d]*.988);s.food--;
- if(s.f<20){lift(s,"qo'shin tugab qoldi");return;}
  if(s.food<=0){won(s,true);return;}
  if(s.m%3===0)ask(s);else say("🏰 "+wn(s)+": oziq "+s.food+" oy, kuch "+Math.round(s.f));
 }
