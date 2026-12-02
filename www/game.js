@@ -53,7 +53,7 @@ function paint(){og.clearRect(0,0,oc.width,oc.height);let last='';
  recount();labels();}
 function draw(){
  cx.fillStyle='#0b2a45';cx.fillRect(0,0,innerWidth,innerHeight);
- const c=c0*sc;cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+ const c=c0*sc;cx.imageSmoothingEnabled=!(c>=6);cx.imageSmoothingQuality='high';
  cx.drawImage(oc,ox,oy,W*c,H*c);if(typeof drawCoast==='function')drawCoast(c);
  cx.textAlign='center';cx.textBaseline='middle';
  if(c<7){cx.lineWidth=3;cx.strokeStyle='#000c';cx.fillStyle='#fff';
@@ -154,7 +154,7 @@ function tick(){if(over)return;months++;events();
  if(cnt[me]===0){over=true;msg="Yutqazdingiz!";mt=1e15;}else if(cnt[me]>land*.5){over=true;msg="G'alaba! Dunyo sizniki!";mt=1e15;}
  hud();draw();}
 function start(){clearInterval(timer);if(speed)timer=setInterval(tick,1000/speed);}
-function zoomAt(x,y,k){const ns=Math.min(16,Math.max(1,sc*k));k=ns/sc;ox=x-(x-ox)*k;oy=y-(y-oy)*k;sc=ns;draw();}
+function zoomAt(x,y,k){const ns=Math.min(40,Math.max(1,sc*k));k=ns/sc;ox=x-(x-ox)*k;oy=y-(y-oy)*k;sc=ns;draw();}
 function center(i){sc=5;const c=c0*sc,cp=CAPC[i];ox=innerWidth/2-(cp%W+.5)*c;oy=innerHeight/2-((cp/W|0)+.5)*c;draw();}
 function intro(i){msg=NM[K[i]][0]+" | Sarkardalar: "+NM[K[i]][1].join(', ');mt=Date.now()+7000;hud();}
 function market(){showPanel('💱 Bozor | 💰'+Math.floor(gold)+' 🥈'+Math.floor(silv)+' 🛢'+Math.floor(oil));
