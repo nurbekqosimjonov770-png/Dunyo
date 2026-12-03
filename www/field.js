@@ -22,7 +22,7 @@ X.draw=function(c){
  const t=performance.now(),col=COL[me];
  cx.save();cx.textAlign='center';cx.textBaseline='middle';
  for(const a of ARM){
-  const p=X.apos(a);if(!p)continue;
+  const p=X.apos(a);if(!p)continue;if(window.FBAT&&FBAT.arm===a)continue;
   const x=ox+p[0]*c,y=oy+p[1]*c;
   if(x<-160||y<-160||x>innerWidth+160||y>innerHeight+160)continue;
   const mr=a.st==='march',atk=mr&&a.mode==='atk';
