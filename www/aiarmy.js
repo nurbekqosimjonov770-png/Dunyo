@@ -153,7 +153,7 @@ function autoPlayer(m){
   const p=X.apos(a);if(!p)continue;
   const sx=Math.floor(p[0]),sy=Math.floor(p[1]),s=sy*W+sx;
   let best=-1,bv=0;
-  for(let dy=-12;dy<=12;dy++)for(let dx=-12;dx<=12;dx++){
+  for(let dy=-16;dy<=16;dy++)for(let dx=-16;dx<=16;dx++){
    const x=sx+dx,y=sy+dy;if(x<0||y<0||x>=W||y>=H)continue;
    const t=y*W+x,o=co[t];if(o===SEA||o===me)continue;
    if(o<NEU&&((typeof allied==='function'&&allied(me,o))||peace[o]>months||pm))continue;
@@ -163,9 +163,9 @@ function autoPlayer(m){
    const v=sc/(1+Math.hypot(dx,dy)*.08);if(v>bv){bv=v;best=t;}
   }
   if(best<0)continue;
-  const rt=landPath(s,best);if(!rt||rt.length>24)continue;
+  const rt=landPath(s,best);if(!rt||rt.length>40)continue;
   const pc=(typeof GR!=='undefined'&&GR[best]>=0)?GR[best]:null;
-  a.cool=months+3;
+  a.cool=months+1;
   X.dispatch({arm:a,cmd:a.cmd,sk:a.sk,n:a.n},'atk',best,rt,false,pc);
   break;
  }
