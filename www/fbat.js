@@ -35,7 +35,7 @@ startBattle=function(o){
  FB.iv=setInterval(()=>{if(FB&&performance.now()-FB.t0>=FB.dur)finish();else draw();},50);
  draw();
 };
-window.FBAT={get arm(){return FB&&FB.o.arm;}};
+window.FBAT={get arm(){return FB&&FB.o.arm;},get on(){return !!FB;}};
 const tx2=(t,x,y,fs,fc)=>{cx.font='bold '+fs+'px sans-serif';cx.lineWidth=3;cx.strokeStyle='#000b';cx.strokeText(t,x,y);cx.fillStyle=fc;cx.fillText(t,x,y);};
 function fig(x,y,r,col,ca,sa){
  cx.fillStyle=col;cx.strokeStyle='rgba(0,0,0,.65)';cx.lineWidth=Math.max(.7,r*.28);
